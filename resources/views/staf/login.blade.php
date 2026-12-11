@@ -49,7 +49,7 @@
                 <button type="submit">Masuk</button>
             </form>
         </div>
-        <p class="kembali"><a href="{{ route('kms.index') }}">&larr; Kembali ke KMS</a></p>
+        <p class="kembali"><a href="{{ route('home') }}">&larr; Kembali ke Beranda</a></p>
     </div>
     <script>
         document.getElementById('lihat').addEventListener('change', function () {

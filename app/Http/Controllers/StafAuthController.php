@@ -12,7 +12,7 @@ class StafAuthController extends Controller
     public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('pedoman.index');
+            return redirect()->route('kms.index');
         }
         return view('staf.login');
     }
@@ -35,7 +35,7 @@ class StafAuthController extends Controller
 
         if ($ok) {
             $request->session()->regenerate();
-            return redirect()->intended(route('pedoman.index'));
+            return redirect()->intended(route('kms.index'));
         }
 
         return back()
@@ -49,6 +49,6 @@ class StafAuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('kms.index');
+        return redirect()->route('home');
     }
 }

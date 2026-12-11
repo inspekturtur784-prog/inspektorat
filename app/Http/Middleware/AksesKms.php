@@ -20,7 +20,7 @@ class AksesKms
 
         // Staf yang meninggalkan area Pedoman otomatis dikeluarkan
         if ($staf && self::KELUAR_SAAT_PINDAH && $request->isMethod('GET')
-            && ! $request->is('pedoman', 'pedoman/*', 'login-staf')) {
+            && ! $request->is('pedoman', 'pedoman/*', 'knowledge-base', 'knowledge-base/*', 'kms-file/*', 'login-staf')) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
@@ -38,7 +38,7 @@ class AksesKms
         }
 
         // Pedoman hanya untuk yang sudah login (staf atau admin)
-        if (! $user && $request->is('pedoman', 'pedoman/*')) {
+        if (! $user && $request->is('knowledge-base', 'knowledge-base/*')) {
             if ($request->isMethod('GET')) {
                 $request->session()->put('url.intended', $request->fullUrl());
             }

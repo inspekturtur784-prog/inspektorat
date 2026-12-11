@@ -32,7 +32,6 @@ use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
 use App\Http\Controllers\Admin\BuletinController as AdminBuletinController;
 use App\Http\Controllers\Admin\PengaturanProfilController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\PesanController as AdminPesanController;
 use App\Http\Controllers\Admin\TugasFungsiController;
 use App\Http\Controllers\Admin\StrukturBagianController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
@@ -91,7 +90,7 @@ Route::get('/layanan/konsultasi', function () {
 });
 
 Route::view('/layanan/kms', 'coming-soon', [
-    'title' => 'KMS / Pedoman'
+    'title' => 'KMS'
 ]);
 
 Route::redirect('/layanan/buletin', '/buletin', 301);
@@ -111,8 +110,6 @@ Route::get('/artikel/{slug}', [ArticleController::class, 'show'])
 Route::get('/kontak', [KontakController::class, 'show'])
     ->name('kontak.show');
 
-Route::post('/kontak', [KontakController::class, 'store'])
-    ->name('kontak.store');
 
 // ---------- Informasi (SOP, Informasi Berkala, Informasi Setiap Saat, IKM, Persepsi Korupsi) ----------
 Route::get('/informasi/{slug}', [InformasiController::class, 'show'])
@@ -120,7 +117,7 @@ Route::get('/informasi/{slug}', [InformasiController::class, 'show'])
 
 // ---------- Knowledge Base & Pedoman (PUBLIK â€” TIDAK DIUBAH) ----------
 Route::get('/knowledge-base', [KmsController::class, 'index'])->name('kms.index');
-Route::get('/knowledge-base/{slug}', [KmsController::class, 'kategori'])->name('kms.kategori');
+Route::get('/knowledge-base/{slug}', [\App\Http\Controllers\KmsKategoriCariController::class, 'kategori'])->name('kms.kategori');
 
 Route::get('/pedoman', [PedomanController::class, 'index'])->name('pedoman.index');
 Route::get('/pedoman/{slug}', [PedomanController::class, 'kategori'])->name('pedoman.kategori');
@@ -171,18 +168,20 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     // ---------- Dashboard Utama ----------
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-    // ---------- Pesan ----------
-    Route::get('/pesan', [AdminPesanController::class, 'index'])->name('pesan.index');
-    Route::get('/pesan/{pesan}', [AdminPesanController::class, 'show'])->name('pesan.show');
-    Route::delete('/pesan/{pesan}', [AdminPesanController::class, 'destroy'])->name('pesan.destroy');
 
     // ---------- Ganti Password ----------
     Route::get('/ganti-password', [AdminPasswordController::class, 'edit'])->name('password.edit');
     Route::put('/ganti-password', [AdminPasswordController::class, 'update'])->name('password.update');
+    Route::put('/ganti-username', [AdminPasswordController::class, 'updateUsername'])->middleware('throttle:5,1')->name('username.update');
+    Route::put('/ganti-akun', [AdminPasswordController::class, 'updateAkun'])->middleware('throttle:5,1')->name('akun.update');
 
     // ---------- Pengaturan Profil ----------
     Route::get('/pengaturan', [PengaturanProfilController::class, 'edit'])->name('pengaturan.edit');
     Route::put('/pengaturan', [PengaturanProfilController::class, 'update'])->name('pengaturan.update');
+    Route::get('/pengaturan/tentang', [PengaturanProfilController::class, 'editTentang'])->name('pengaturan.tentang');
+    Route::put('/pengaturan/tentang', [PengaturanProfilController::class, 'updateTentang'])->name('pengaturan.tentang.update');
+    Route::get('/pengaturan/visi-misi', [PengaturanProfilController::class, 'editVisiMisi'])->name('pengaturan.visimisi');
+    Route::put('/pengaturan/visi-misi', [PengaturanProfilController::class, 'updateVisiMisi'])->name('pengaturan.visimisi.update');
 
     // ---------- Kartu Profil (Kedudukan, Peran, dll) ----------
     Route::post('/pengaturan/highlight', [ProfilHighlightController::class, 'store'])->name('profilhighlight.store');
@@ -251,7 +250,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     // ==========================================================
 
     // ---------- Dashboard gabungan (KMS + Pedoman) ----------
-    Route::get('/kms', [KmsPedomanDashboardController::class, 'index'])->name('kms.index');
+    Route::get('/kms', [\App\Http\Controllers\Admin\KmsSederhanaController::class, 'index'])->name('kms.index');
+    Route::get('/kms/kelola', [KmsPedomanDashboardController::class, 'index'])->name('kms.kelola');
+    Route::get('/kms/semua', [\App\Http\Controllers\Admin\KmsDokumenListController::class, 'index'])->name('kms.semua');
+    Route::get('/kms/baru', [\App\Http\Controllers\Admin\KmsSederhanaController::class, 'index'])->name('kms.baru');
 
     // ---------- KMS: Kategori ----------
     Route::get('/kms/kategori/tambah', [KategoriKmsController::class, 'create'])->name('kms.kategori.create');
@@ -263,11 +265,11 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     // ---------- KMS: Subkategori ----------
     Route::get('/kms/kategori/{kategori}/subkategori/tambah', [SubkategoriKmsController::class, 'create'])->name('kms.subkategori.create');
-    Route::post('/kms/kategori/{kategori}/subkategori', [SubkategoriKmsController::class, 'store'])->name('kms.subkategori.store');
+    Route::post('/kms/kategori/{kategori}/subkategori', [\App\Http\Controllers\Admin\KmsSubkategoriAksiController::class, 'store'])->name('kms.subkategori.store');
     Route::get('/kms/subkategori/{subkategori}', [SubkategoriKmsController::class, 'show'])->name('kms.subkategori.show');
     Route::get('/kms/subkategori/{subkategori}/edit', [SubkategoriKmsController::class, 'edit'])->name('kms.subkategori.edit');
-    Route::put('/kms/subkategori/{subkategori}', [SubkategoriKmsController::class, 'update'])->name('kms.subkategori.update');
-    Route::delete('/kms/subkategori/{subkategori}', [SubkategoriKmsController::class, 'destroy'])->name('kms.subkategori.destroy');
+    Route::put('/kms/subkategori/{subkategori}', [\App\Http\Controllers\Admin\KmsSubkategoriUbahController::class, 'update'])->name('kms.subkategori.update');
+    Route::delete('/kms/subkategori/{subkategori}', [\App\Http\Controllers\Admin\KmsSubkategoriUbahController::class, 'destroy'])->name('kms.subkategori.destroy');
 
     // ---------- KMS: Grup Dokumen ----------
     Route::get('/kms/subkategori/{subkategori}/grup/tambah', [GrupDokumenController::class, 'create'])->name('kms.grup.create');
@@ -279,10 +281,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     // ---------- KMS: Dokumen ----------
     Route::get('/kms/subkategori/{subkategori}/dokumen/tambah', [DokumenController::class, 'create'])->name('kms.dokumen.create');
-    Route::post('/kms/dokumen', [DokumenController::class, 'store'])->name('kms.dokumen.store');
+    Route::post('/kms/dokumen', [\App\Http\Controllers\Admin\KmsDokumenAksiController::class, 'store'])->name('kms.dokumen.store');
     Route::get('/kms/dokumen/{dokumen}/edit', [DokumenController::class, 'edit'])->name('kms.dokumen.edit');
-    Route::put('/kms/dokumen/{dokumen}', [DokumenController::class, 'update'])->name('kms.dokumen.update');
-    Route::delete('/kms/dokumen/{dokumen}', [DokumenController::class, 'destroy'])->name('kms.dokumen.destroy');
+    Route::put('/kms/dokumen/{dokumen}', [\App\Http\Controllers\Admin\KmsDokumenAksiController::class, 'update'])->name('kms.dokumen.update');
+    Route::delete('/kms/dokumen/{dokumen}', [\App\Http\Controllers\Admin\KmsDokumenAksiController::class, 'destroy'])->name('kms.dokumen.destroy');
 
     // ---------- Pedoman: Kategori ----------
     Route::get('/pedoman/kategori/tambah', [PedomanKategoriController::class, 'create'])->name('pedoman.kategori.create');
@@ -306,5 +308,38 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/pengaturan-situs', [\App\Http\Controllers\Admin\PengaturanSitusController::class, 'edit'])->name('pengaturan-situs.edit');
     Route::put('/pengaturan-situs', [\App\Http\Controllers\Admin\PengaturanSitusController::class, 'update'])->name('pengaturan-situs.update');
 });
-// Balas pesan via email
-Route::post('/admin/pesan/{pesan}/balas', [\App\Http\Controllers\Admin\BalasPesanController::class, 'kirim'])->name('admin.pesan.balas')->middleware('auth');
+
+
+// === LIVE CHAT ===
+Route::prefix('live-chat')->group(function () {
+    Route::post('/', [\App\Http\Controllers\LiveChatController::class, 'store'])->middleware('throttle:5,1');
+    Route::get('/{token}/messages', [\App\Http\Controllers\LiveChatController::class, 'messages'])->middleware('throttle:60,1');
+    Route::post('/{token}/send', [\App\Http\Controllers\LiveChatController::class, 'send'])->middleware('throttle:20,1');
+});
+
+// Dashboard admin (sesuaikan middleware 'auth' dengan middleware admin yang sudah dipakai)
+Route::middleware(['auth'])->prefix('admin/live-chat')->group(function () {
+    Route::get('/', [\App\Http\Controllers\LiveChatAdminController::class, 'index']);
+    Route::get('/{thread}', [\App\Http\Controllers\LiveChatAdminController::class, 'show']);
+    Route::get('/{thread}/messages', [\App\Http\Controllers\LiveChatAdminController::class, 'messages']);
+    Route::post('/{thread}/reply', [\App\Http\Controllers\LiveChatAdminController::class, 'reply']);
+    Route::post('/{thread}/close', [\App\Http\Controllers\LiveChatAdminController::class, 'close']);
+});
+// === END LIVE CHAT ===
+
+
+// === AKSES STAF (KMS / PEDOMAN) ===
+Route::get('/login-staf', [\App\Http\Controllers\StafAuthController::class, 'showLogin'])->name('staf.login');
+Route::post('/login-staf', [\App\Http\Controllers\StafAuthController::class, 'login'])->middleware('throttle:5,1')->name('staf.login.submit');
+Route::post('/keluar-staf', [\App\Http\Controllers\StafAuthController::class, 'logout'])->name('staf.logout');
+// === END AKSES STAF ===
+
+// === KATEGORI + SUBKATEGORI SEKALIGUS ===
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::post('/kms/kategori-baru', [\App\Http\Controllers\Admin\KmsKategoriBaruController::class, 'store'])->name('kms.kategori.baru');
+});
+// === END KATEGORI + SUBKATEGORI ===
+
+// === LIVE CHAT HALAMAN ===
+Route::get('/live-chat', function () { return view('livechat.page'); })->name('livechat.page');
+// === END LIVE CHAT HALAMAN ===

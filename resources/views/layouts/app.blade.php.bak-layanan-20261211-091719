@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Inspektorat Kota Mojokerto')</title>
+    <meta name="description" content="@yield('meta_description', 'Website resmi Inspektorat Kota Mojokerto — Zona Integritas menuju wilayah bebas dari korupsi.')">
+    <link rel="icon" href="{{ asset('images/logo-mojokerto.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app-extra.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{{ asset('css/produk.css') }}">
+<link rel="stylesheet" href="{{ asset('css/mengenal-kartu.css') }}">
+</head>
+<body>
+    <a href="#konten" class="skip-link">Langsung ke konten</a>
+
+<!-- TOPBAR LENGKAP SOSMED & SEARCH (LEBIH BESAR) -->
+<div style="background-color: #071a33 !important; color: #cfd9e6 !important; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); width: 100%;">
+    <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; padding-bottom: 10px;">
+        
+        <!-- Tanggal -->
+        <span style="color: #cfd9e6 !important; font-weight: 500;">
+            {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('l, j F Y') }}
+        </span>
+
+        <!-- Sisi Kanan: Sosmed IG + Search Form + Login -->
+        <div style="display: flex; align-items: center; gap: 18px;">
+            
+            <!-- Ikon Instagram -->
+            <a href="https://www.instagram.com/inspektoratkotamr?igsi=MzZoa2puaXZ4aGN2" target="_blank" title="Instagram Inspektorat" style="color: #fff; text-decoration: none; display: flex; align-items: center; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+            <!-- Ikon Login/Dashboard Admin (otomatis cek status login) -->
+        </div>
+
+    </div>
+</div>
+    <header class="site-header">
+        <div class="wrap">
+            <a href="{{ url('/') }}" class="brand">
+                <img src="{{ asset('images/logo-mojokerto.png') }}" alt="Logo Pemerintah Kota Mojokerto">
+                <span class="brand-text">
+                    <strong>Inspektorat</strong>
+                    <span>Kota Mojokerto</span>
+                </span>
+            </a>
+       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+    <a href="{{ url('/') }}" data-nav-exact>Beranda</a>
+    <a href="{{ url('/profil') }}">Profil</a>
+
+    <a href="{{ url('/berita') }}">Berita</a>
+
+    <!-- Dropdown Informasi (BARU) -->
+    <div class="nav-item">
+        <a href="#">
+            Informasi
+            <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-dropdown">
+            <a href="{{ url('/informasi/sop') }}">
+                <strong>SOP</strong>
+                <span>Standar Operasional Prosedur</span>
+            </a>
+            <a href="{{ url('/informasi/berkala') }}">
+                <strong>Informasi Berkala</strong>
+                <span>Informasi publik yang wajib disediakan berkala</span>
+            </a>
+            <a href="{{ url('/informasi/setiap-saat') }}">
+                <strong>Informasi Setiap Saat</strong>
+                <span>Informasi publik yang tersedia setiap saat</span>
+            </a>
+            <a href="{{ url('/informasi/ikm') }}">
+                <strong>IKM</strong>
+                <span>Indeks Kepuasan Masyarakat</span>
+            </a>
+            <a href="{{ url('/informasi/persepsi-korupsi') }}">
+                <strong>Persepsi Korupsi</strong>
+                <span>Survei penilaian integritas</span>
+            </a>
+            <a href="https://sippn.menpan.go.id/" target="_blank" rel="noopener">
+                <strong>SIPPN – PANRB</strong>
+                <span>Sistem Informasi Pelayanan Publik Nasional</span>
+            </a>
+        </div>
+    </div>
+
+    <a href="{{ url('/layanan/skm') }}">SKM</a> 
+    <a href="{{ url('/kontak') }}" class="nav-cta">Kontak Kami</a>
+</nav>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNav">
+                <svg class="nav-toggle-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                <svg class="nav-toggle-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M6 6l12 12M6 18L18 6"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="konten">
+        @yield('content')
+    </main>
+
+    @php $situs = \App\Support\SitusInfo::semua(); @endphp
+<footer>
+        <div class="wrap">
+            <div class="footer-grid footer-grid-4">
+                <div>
+                    <div class="footer-brand">
+                        <img src="{{ asset('images/logo-mojokerto.png') }}" alt="Logo Pemerintah Kota Mojokerto">
+                        <div>
+                            <strong>Inspektorat Kota Mojokerto</strong>
+                            <p>Aparat Pengawasan Intern Pemerintah yang mengawal tata kelola pemerintahan Kota Mojokerto agar bersih, akuntabel, dan bebas dari korupsi.</p>
+                        </div>
+                    </div>
+                    @if ($situs['kontak_maps_embed'] !== '')
+                    <div class="footer-map">
+                        <iframe
+                            src="{{ $situs['kontak_maps_embed'] }}"
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Lokasi Kantor Inspektorat Kota Mojokerto"></iframe>
+                    </div>
+                    @endif
+                </div>
+
+                <div>
+                    <h4>Tautan</h4>
+                    <ul>
+                        <li><a href="{{ url('/profil') }}">Profil Inspektorat</a></li>
+                        <li><a href="{{ url('/layanan') }}">Layanan Kami</a></li>
+                        <li><a href="{{ url('/berita') }}">Buletin Pengawasan</a></li>
+                        <li><a href="{{ url('/skm') }}">Survei Kepuasan Masyarakat</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Kontak</h4>
+                    <ul>
+                        @if ($situs['kontak_alamat'] !== '')<li>{{ $situs['kontak_alamat'] }}</li>@endif
+                        @if ($situs['kontak_email'] !== '')<li>{{ $situs['kontak_email'] }}</li>@endif
+                        @if ($situs['kontak_telepon'] !== '')<li>{{ $situs['kontak_telepon'] }}</li>@endif
+                    </ul>
+                   <div class="footer-social" aria-label="Media sosial">
+                        @if ($situs['sosmed_facebook'] !== '')
+                        <a href="{{ $situs['sosmed_facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h-2a4 4 0 0 0-4 4v2H7v3h2v7h3v-7h2.5l.5-3H12V8a1 1 0 0 1 1-1h2V4z"/></svg>
+                        </a>
+                        @endif
+                        @if ($situs['sosmed_instagram'] !== '')
+                        <a href="{{ $situs['sosmed_instagram'] }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                        </a>
+                        @endif
+                        @if ($situs['sosmed_youtube'] !== '')
+                        <a href="{{ $situs['sosmed_youtube'] }}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        @endif
+                    </div>
+                </div>
+
+                @if ($situs['kontak_jam_layanan'] !== '')
+                <div class="footer-hours">
+                    <strong>Jam Layanan</strong>
+                    {!! nl2br(e($situs['kontak_jam_layanan'])) !!}
+                </div>
+                @endif
+            </div>
+            <div class="footer-bottom">
+                <span><a href="{{ auth()->check() ? url('/admin') : url('/admin/login') }}" style="color:inherit;text-decoration:none;cursor:default">&copy;</a> {{ date('Y') }} Inspektorat Kota Mojokerto. Zona Integritas — Tolak Gratifikasi.</span>
+                <span>Bagian dari <a href="https://mojokertokota.go.id" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Pemerintah Kota Mojokerto</a></span>
+            </div>
+        </div>
+    </footer>
+    <script>
+    (function () {
+        var toggle = document.getElementById('navToggle');
+        var nav = document.getElementById('mainNav');
+        if (!toggle || !nav) return;
+
+        var openIcon = toggle.querySelector('.nav-toggle-open');
+        var closeIcon = toggle.querySelector('.nav-toggle-close');
+
+        toggle.addEventListener('click', function () {
+            var isOpen = nav.classList.toggle('nav-open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            openIcon.style.display = isOpen ? 'none' : 'block';
+            closeIcon.style.display = isOpen ? 'block' : 'none';
+        });
+
+        // Tutup menu otomatis kalau salah satu link diklik.
+        nav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                nav.classList.remove('nav-open');
+                toggle.setAttribute('aria-expanded', 'false');
+                openIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            });
+        });
+    })();
+    </script>
+<!-- nav-now-marker: penanda menu aktif -->
+<style>
+    a.nav-now, button.nav-now {
+        color: #d4a72c !important;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 8px;
+    }
+    a.nav-now-child {
+        box-shadow: inset 3px 0 0 #d4a72c;
+        background: rgba(212, 167, 44, 0.12);
+    }
+</style>
+<script>
+(function () {
+    function norm(p) { return p.replace(/\/+$/, '') || '/'; }
+    function dropdownOf(a) {
+        for (var el = a.parentElement; el && el.tagName !== 'HEADER' && el.tagName !== 'NAV' && el !== document.body; el = el.parentElement) {
+            if (getComputedStyle(el).position === 'absolute') { return el; }
+        }
+        var li = a.closest('li');
+        var pli = li && li.parentElement ? li.parentElement.closest('li') : null;
+        return pli ? li.parentElement : null;
+    }
+    var here = norm(location.pathname);
+    document.querySelectorAll('header a[href], nav a[href]').forEach(function (a) {
+        var raw = a.getAttribute('href');
+        if (!raw || raw.charAt(0) === '#' || a.origin !== location.origin) { return; }
+        if (a.querySelector('img')) { return; }
+        var p = norm(a.pathname);
+        var match = (p === here) || (p !== '/' && !a.hasAttribute('data-nav-exact') && here.indexOf(p + '/') === 0);
+        if (!match) { return; }
+        var dd = dropdownOf(a);
+        if (dd) {
+            a.classList.add('nav-now-child');
+            var host = dd.parentElement;
+            var toggle = host ? host.querySelector('a, button') : null;
+            if (toggle && !dd.contains(toggle)) { toggle.classList.add('nav-now'); }
+        } else {
+            a.classList.add('nav-now');
+        }
+    });
+})();
+</script>
+<!-- nav-cta-padding: jarak tombol Kontak Kami -->
+<style>
+    nav a.nav-cta {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+    }
+    nav a.nav-cta.nav-now {
+        text-decoration: none;
+    }
+</style>
+<!-- nav-modern-v2: navbar modern (tahap B) -->
+<style>
+/* Header: transisi dan keadaan saat di-scroll */
+.site-header{ transition: background .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.site-header::after{
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(217,192,138,.55), transparent);
+    opacity: 0; transition: opacity .35s ease;
+}
+.site-header .wrap{ transition: padding .3s ease; }
+.site-header .brand{ transition: transform .3s ease; transform-origin: left center; }
+.site-header.is-scrolled{ background: rgba(6,24,46,.97); box-shadow: 0 12px 30px -16px rgba(0,0,0,.65); }
+.site-header.is-scrolled::after{ opacity: 1; }
+.site-header.is-scrolled .wrap{ padding-top: 9px; padding-bottom: 9px; }
+.site-header.is-scrolled .brand{ transform: scale(.92); }
+
+/* Penanda menu aktif: champagne, bukan kuning terang */
+.site-header .main-nav a.nav-now,
+.site-header .main-nav button.nav-now{ color: #e6c987 !important; text-decoration: none; }
+.site-header .main-nav a.nav-now-child{ box-shadow: inset 3px 0 0 #d9bf84; background: rgba(217,191,132,.16); }
+
+.nav-caret{ transition: transform .3s ease; }
+
+/* Desktop */
+@media (min-width: 981px){
+    .site-header .main-nav > a:not(.nav-cta),
+    .site-header .main-nav .nav-item > a{ transition: color .3s ease; }
+    .site-header .main-nav > a:not(.nav-cta):hover,
+    .site-header .main-nav .nav-item:hover > a,
+    .site-header .main-nav .nav-item:focus-within > a{ color: #ecd8a8; }
+
+    .site-header .main-nav > a:not(.nav-cta)::after,
+    .site-header .main-nav .nav-item > a::after{
+        height: 2px; border-radius: 2px;
+        background: linear-gradient(90deg, #c9a227, #e6c987);
+        transition: width .35s cubic-bezier(.2,.7,.2,1);
+    }
+    .site-header .main-nav .nav-item:hover > a::after,
+    .site-header .main-nav .nav-item:focus-within > a::after{ width: 100%; }
+    .site-header .main-nav > a.nav-now::after,
+    .site-header .main-nav .nav-item > a.nav-now::after{ width: 100%; }
+    .site-header .main-nav a.nav-cta::after{ display: none; }
+
+    .site-header .main-nav a.nav-cta{
+        transition: background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+    }
+    .site-header .main-nav a.nav-cta:hover{
+        background: #e3c785; border-color: #e3c785; transform: translateY(-1px);
+        box-shadow: 0 10px 20px -12px rgba(227,199,133,.8);
+    }
+
+    /* Dropdown Profil / Informasi */
+    .site-header .nav-item .nav-dropdown{
+        display: block; opacity: 0; visibility: hidden; pointer-events: none; translate: 0 10px;
+        transition: opacity .28s ease, visibility .28s ease, translate .28s cubic-bezier(.2,.7,.2,1);
+        border: 1px solid rgba(197,160,89,.38); border-radius: 14px;
+        box-shadow: 0 24px 48px -20px rgba(6,24,46,.6);
+    }
+    .site-header .nav-item:hover .nav-dropdown,
+    .site-header .nav-item:focus-within .nav-dropdown{
+        opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0;
+    }
+    .site-header .nav-dropdown::before{ content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+    .site-header .nav-dropdown a{ border-radius: 10px; transition: background .25s ease, translate .25s ease; }
+    .site-header .nav-dropdown a:hover,
+    .site-header .nav-dropdown a:focus-visible{ background: rgba(197,160,89,.14); translate: 3px 0; }
+}
+
+/* Mobile / tablet */
+@media (max-width: 980px){
+    .site-header .main-nav.nav-open{ animation: navMobileIn .28s ease; }
+    .site-header .main-nav a.nav-now:not(.nav-cta){ background: rgba(217,191,132,.10); box-shadow: inset 3px 0 0 #d9bf84; }
+    .nav-toggle{ border-radius: 10px; transition: background .25s ease; }
+    .nav-toggle:hover, .nav-toggle:focus-visible{ background: rgba(255,255,255,.08); }
+}
+@keyframes navMobileIn{ from{ opacity: 0; translate: 0 -8px; } to{ opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce){
+    .site-header, .site-header *, .site-header *::before, .site-header *::after{
+        transition: none !important; animation: none !important;
+    }
+}
+</style>
+<script>
+(function () {
+    var h = document.querySelector('.site-header');
+    if (!h) return;
+    var on = false;
+    function update() {
+        var s = window.scrollY > 12;
+        if (s !== on) { on = s; h.classList.toggle('is-scrolled', s); }
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+})();
+</script>
+<!-- layanan-finish-v1: finishing visual section Layanan (tahap C) -->
+<style>
+.lyn-sec{ background: #FAF8F4 !important; }
+.lyn-sec .lyn-eyebrow{ color: #B08D57 !important; }
+
+.lyn-sec .lyn-card{
+    background: #FFFFFF !important;
+    border-color: #ECE7DF !important;
+    box-shadow: 0 1px 2px rgba(15,35,64,.04);
+    transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease;
+}
+.lyn-sec .lyn-foot{ border-top-color: #F0ECE5 !important; }
+
+.lyn-sec .lyn-ico{ transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; }
+.lyn-sec .lyn-go{ transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+.lyn-sec .lyn-go-svg{ transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+
+@media (hover: hover){
+    .lyn-sec .lyn-card:hover{
+        transform: translateY(-4px);
+        border-color: #E3D4B3 !important;
+        box-shadow: 0 22px 44px -28px rgba(15,35,64,.32), 0 2px 6px rgba(15,35,64,.04);
+    }
+    .lyn-sec .lyn-card:hover .lyn-ico{
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 0 0 4px rgba(201,169,110,.16), 0 10px 18px -10px rgba(15,35,64,.45);
+    }
+    .lyn-sec .lyn-card:hover .lyn-go{
+        background-color: #0F2340 !important; border-color: #0F2340 !important; color: #E6C987 !important;
+    }
+    .lyn-sec .lyn-card:hover .lyn-go-svg{ transform: translateX(2px); }
+}
+.lyn-sec .lyn-card:focus-within{ border-color: #E3D4B3 !important; }
+
+@media (max-width: 1100px){
+    .lyn-grid.lyn-is-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px){
+    .lyn-grid.lyn-is-grid{ grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (prefers-reduced-motion: reduce){
+    .lyn-sec, .lyn-sec *{ transition: none !important; animation: none !important; }
+    .lyn-sec .lyn-card:hover, .lyn-sec .lyn-card:hover .lyn-ico, .lyn-sec .lyn-card:hover .lyn-go-svg{ transform: none !important; }
+}
+</style>
+<script>
+(function () {
+    var head = null, hs = document.querySelectorAll('h1,h2,h3');
+    for (var i = 0; i < hs.length; i++) {
+        if (/layanan\s+yang\s+kami\s+sediakan/i.test(hs[i].textContent)) { head = hs[i]; break; }
+    }
+    if (!head) return;
+    var sec = head.closest('section');
+    if (!sec) return;
+
+    function px(v) { return parseFloat(v) || 0; }
+    function bordered(el) {
+        var cs = getComputedStyle(el);
+        return px(cs.borderTopWidth) > 0 && px(cs.borderLeftWidth) > 0 && px(cs.borderRightWidth) > 0;
+    }
+    function hasBg(el) {
+        var b = getComputedStyle(el).backgroundColor;
+        return b && b !== 'transparent' && b !== 'rgba(0, 0, 0, 0)';
+    }
+
+    // Label "Buka layanan"
+    var labels = [], w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+        if (/^\s*buka\s+layanan\s*$/i.test(n.nodeValue) && n.parentElement) labels.push(n.parentElement);
+    }
+    if (!labels.length) return;
+
+    var cards = [];
+    labels.forEach(function (lab) {
+        // Kartu = ancestor terdekat yang punya border di semua sisi
+        var card = lab;
+        while (card && card !== sec && !(bordered(card) && card.offsetHeight > 150)) card = card.parentElement;
+        if (!card || card === sec) return;
+        card.classList.add('lyn-card');
+        cards.push(card);
+
+        // Baris tombol + lingkaran panah
+        var row = lab;
+        while (row && row !== card && !row.querySelector('svg')) row = row.parentElement;
+        if (row && row !== card) {
+            var svg = row.querySelector('svg');
+            svg.classList.add('lyn-go-svg');
+            var c = svg;
+            while (c.parentElement && c.parentElement !== row) c = c.parentElement;
+            if (c !== svg) c.classList.add('lyn-go');
+        }
+
+        // Garis pemisah di atas tombol
+        var f = lab;
+        while (f.parentElement && f.parentElement !== card) f = f.parentElement;
+        if (f.parentElement === card && px(getComputedStyle(f).borderTopWidth) > 0) f.classList.add('lyn-foot');
+
+        // Ikon kartu (bukan panah di tombol)
+        var gs = card.querySelectorAll('svg, img');
+        for (var k = 0; k < gs.length; k++) {
+            if (row && row !== card && row.contains(gs[k])) continue;
+            var box = gs[k].parentElement && gs[k].parentElement !== card && hasBg(gs[k].parentElement) ? gs[k].parentElement : gs[k];
+            box.classList.add('lyn-ico');
+            break;
+        }
+    });
+    if (!cards.length) return;
+    sec.classList.add('lyn-sec');
+
+    // Grid pembungkus kartu
+    var g = cards[0].parentElement;
+    while (g && g !== sec && !cards.every(function (c) { return g.contains(c); })) g = g.parentElement;
+    if (g && g !== sec) {
+        g.classList.add('lyn-grid');
+        if (getComputedStyle(g).display === 'grid') g.classList.add('lyn-is-grid');
+    }
+
+    // Label kecil "PRODUK & LAYANAN"
+    var all = sec.querySelectorAll('*'), eb = null;
+    for (var m = 0; m < all.length; m++) {
+        if (/^\s*produk\s*&\s*layanan\s*$/i.test(all[m].textContent)) eb = all[m];
+    }
+    if (eb) eb.classList.add('lyn-eyebrow');
+})();
+</script>
+</body>
+</html>

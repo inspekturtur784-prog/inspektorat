@@ -23,6 +23,8 @@ class BuletinController extends Controller
     {
         $data = $this->validated($request, true);
 
+        $data['is_published'] = $request->boolean('is_published');
+
         if ($request->hasFile('cover_image')) {
             $data['cover_image'] = $this->handleCoverUpload($request);
         }
@@ -45,14 +47,14 @@ class BuletinController extends Controller
     {
         $data = $this->validated($request, false);
 
+        $data['is_published'] = $request->boolean('is_published');
+
         if ($request->hasFile('cover_image')) {
-            // Hapus cover lama sebelum diganti
             $this->deleteFiles($buletin, true, false);
             $data['cover_image'] = $this->handleCoverUpload($request);
         }
 
         if ($request->hasFile('pdf_file')) {
-            // Hapus PDF lama sebelum diganti
             $this->deleteFiles($buletin, false, true);
             $data['pdf_file'] = $this->handlePdfUpload($request);
         }
@@ -76,10 +78,8 @@ class BuletinController extends Controller
             'label'          => 'nullable|string|max:255',
             'image_position' => 'nullable|in:top,center,bottom',
             'theme'          => 'nullable|in:navy,brass,rust,forest',
-            'is_published'   => 'nullable|boolean',
             'published_at'   => 'nullable|date',
             'cover_image'    => 'nullable|mimes:jpg,jpeg,png,webp|max:4096',
-            // Saat tambah baru, PDF wajib. Saat edit, boleh dikosongkan (pakai PDF lama).
             'pdf_file'       => ($isCreate ? 'required' : 'nullable') . '|file|mimes:pdf|max:20480',
         ]);
     }
@@ -100,18 +100,11 @@ class BuletinController extends Controller
         return 'buletin-pdf/' . $name;
     }
 
-    /**
-     * Ganti spasi dan karakter aneh pada nama file dengan "-".
-     */
     private function safeName(string $name): string
     {
         return preg_replace('/[^A-Za-z0-9._-]/', '-', $name);
     }
 
-    /**
-     * Hapus file cover dan/atau PDF milik sebuah buletin dari disk.
-     * PDF hanya dihapus jika berada di folder buletin-pdf/ (aman untuk data lama).
-     */
     private function deleteFiles(Buletin $buletin, bool $cover = true, bool $pdf = true): void
     {
         if ($cover && $buletin->cover_image) {
