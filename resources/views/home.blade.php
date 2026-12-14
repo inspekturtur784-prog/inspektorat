@@ -453,6 +453,10 @@
 
     @media (max-width: 900px){ .ins-galeri-grid{ grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px){ .ins-galeri-grid{ grid-template-columns: 1fr; } }
+    /* galeri: proporsi foto */
+    .ins-galeri-item{ height: auto; aspect-ratio: 16 / 10; }
+    @media (max-width: 900px){ .ins-galeri-item{ aspect-ratio: 16 / 10; } }
+    @media (max-width: 560px){ .ins-galeri-item{ aspect-ratio: 16 / 10; } }
 </style>
 
 
@@ -554,7 +558,7 @@
         </div>
     </div>
 </section>
-@include('partials.produk')
+@include('partials.layanan-section')
 
 
 

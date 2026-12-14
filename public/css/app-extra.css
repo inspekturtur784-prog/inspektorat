@@ -855,3 +855,10 @@ body .ins-hero-inner > div:first-child .ins-lead{
     font-size: 13.5px !important;
     max-width: 520px !important;
 }
+
+/* ins-slide-nav-hidden: sembunyikan tombol panah slider hero */
+.ins-slide-nav{display:none !important}
+
+/* ins-slide-nav-hidden-2: sembunyikan panah slider hero (menimpa aturan hero di layouts/app) */
+html.hx-js body .ins-hero #insHeroCarousel button.ins-slide-nav.ins-slide-prev,
+html.hx-js body .ins-hero #insHeroCarousel button.ins-slide-nav.ins-slide-next{display:none !important;visibility:hidden !important;pointer-events:none !important}
