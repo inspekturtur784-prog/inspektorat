@@ -73,6 +73,167 @@
 .pf-ml li:first-child::before{top:2px}
 .pf-ml li::before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:18px;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(200,169,106,.5);border-radius:50%;font:600 13px/1 ui-monospace,Consolas,monospace;color:var(--gd);transition:background .3s,color .3s}
 .pf-ml li:hover::before{background:var(--gd);color:var(--n1)}
+/* VISI MISI: penyempurnaan */
+#visi-misi .pf-vm{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,88px);margin-top:clamp(36px,4.5vw,56px)}
+#visi-misi .pf-lb{font:600 11.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.18em;margin-bottom:28px}
+#visi-misi .pf-visi{padding-top:42px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-style:normal;font-weight:600;font-size:clamp(21px,2.1vw,27px);line-height:1.5;letter-spacing:-.012em;color:#fbf8f1;text-wrap:balance}
+#visi-misi .pf-visi::before{top:-6px;left:-2px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:84px;font-weight:600;line-height:1;opacity:.55}
+#visi-misi .pf-ml li{padding:24px 0 24px 64px;border-bottom:1px solid rgba(255,255,255,.1);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.7;color:rgba(255,255,255,.88)}
+#visi-misi .pf-ml li:first-child{padding-top:4px}
+#visi-misi .pf-ml li:last-child{border-bottom:0;padding-bottom:0}
+#visi-misi .pf-ml li::before{top:22px;font:600 12.5px/1 'Plus Jakarta Sans',system-ui,sans-serif}
+#visi-misi .pf-ml li:first-child::before{top:2px}
+@media (prefers-reduced-motion:no-preference){
+.pf-js #visi-misi .pf-ml li.pf-r{transform:translateY(14px);transition-duration:.6s}
+.pf-js #visi-misi .pf-ml li.pf-r.in{opacity:1;transform:none}
+}
+@media (max-width:900px){
+#visi-misi .pf-vm{grid-template-columns:1fr;gap:44px}
+#visi-misi .pf-visi{font-size:clamp(20px,3.4vw,26px)}
+}
+@media (max-width:560px){
+#visi-misi .pf-visi{font-size:21px}
+#visi-misi .pf-ml li{padding-left:56px}
+#visi-misi .pf-ml li:first-child{padding-top:4px}
+}
+
+/* VISI MISI: penyempurnaan akhir */
+#visi-misi .pf-vm > div > .pf-lb{display:block;width:fit-content;margin:0 0 28px;line-height:1}
+#visi-misi .pf-visi{padding-top:40px;font-weight:500;line-height:1.58;letter-spacing:-.01em}
+#visi-misi .pf-visi::before{top:-4px;left:-2px;font-size:72px;font-weight:500;opacity:.5}
+#visi-misi .pf-ml{padding-top:40px}
+#visi-misi .pf-ml li{color:rgba(255,255,255,.88)}
+@media (max-width:900px){
+#visi-misi .pf-ml{padding-top:0}
+#visi-misi .pf-visi{padding-top:36px;line-height:1.55}
+}
+@media (max-width:560px){
+#visi-misi .pf-visi{padding-top:34px}
+#visi-misi .pf-visi::before{font-size:60px}
+}
+
+/* VISI MISI: redesain editorial */
+#visi-misi .pf-vm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:stretch}
+#visi-misi .pf-vm>div{position:relative;min-width:0}
+#visi-misi .pf-vm>div:first-child{padding:clamp(28px,3.4vw,52px);border:1px solid rgba(201,162,75,.30);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:0 24px 60px -30px rgba(0,0,0,.55);overflow:hidden}
+#visi-misi .pf-vm>div:first-child::after{content:"";position:absolute;top:0;left:clamp(28px,3.4vw,52px);width:64px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#c9a24b,#e8cf8e)}
+#visi-misi .pf-vm>div:last-child{padding:clamp(8px,1vw,16px) 0}
+#visi-misi .pf-vm > div > .pf-lb{display:block;width:fit-content;margin:0 0 26px;line-height:1;letter-spacing:.24em;text-transform:uppercase}
+#visi-misi .pf-vm .pf-visi{padding-top:48px;font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:normal;font-weight:500;font-size:clamp(22px,2.3vw,30px);line-height:1.5;letter-spacing:-.005em}
+#visi-misi .pf-vm .pf-visi::before{top:-8px;left:-2px;font-size:96px;line-height:1;font-weight:500;color:#c9a24b;opacity:.35}
+#visi-misi .pf-vm .pf-ml{padding-top:0}
+#visi-misi .pf-vm .pf-ml li{padding-top:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.10);color:rgba(255,255,255,.88);transition:transform .35s cubic-bezier(.2,.7,.2,1),color .25s ease}
+#visi-misi .pf-vm .pf-ml li:last-child{border-bottom:0}
+#visi-misi .pf-vm .pf-ml li:hover{transform:translateX(6px);color:#fff}
+@keyframes vmNaik{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+#visi-misi .pf-vm>div:first-child{animation:vmNaik both linear;animation-timeline:view();animation-range:entry 0% entry 45%}
+#visi-misi .pf-vm .pf-ml li{animation:vmNaik both linear;animation-timeline:view();animation-range:entry 5% entry 55%}
+}
+@media (max-width:900px){
+#visi-misi .pf-vm{grid-template-columns:minmax(0,1fr);gap:28px}
+#visi-misi .pf-vm>div:first-child{padding:28px 24px}
+#visi-misi .pf-vm>div:first-child::after{left:24px}
+#visi-misi .pf-vm .pf-visi{padding-top:42px;font-size:clamp(20px,4.2vw,26px)}
+}
+@media (max-width:560px){
+#visi-misi .pf-vm .pf-visi::before{font-size:72px}
+#visi-misi .pf-vm .pf-ml li:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+#visi-misi .pf-vm>div:first-child,#visi-misi .pf-vm .pf-ml li{animation:none!important;transition:none!important}
+#visi-misi .pf-vm .pf-ml li:hover{transform:none}
+}
+
+/* VISI MISI: redesain editorial */
+#visi-misi .pf-vm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:stretch}
+#visi-misi .pf-vm>div{position:relative;min-width:0}
+#visi-misi .pf-vm>div:first-child{padding:clamp(28px,3.4vw,52px);border:1px solid rgba(201,162,75,.30);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:0 24px 60px -30px rgba(0,0,0,.55);overflow:hidden}
+#visi-misi .pf-vm>div:first-child::after{content:"";position:absolute;top:0;left:clamp(28px,3.4vw,52px);width:64px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#c9a24b,#e8cf8e)}
+#visi-misi .pf-vm>div:last-child{padding:clamp(8px,1vw,16px) 0}
+#visi-misi .pf-vm > div > .pf-lb{display:block;width:fit-content;margin:0 0 26px;line-height:1;letter-spacing:.24em;text-transform:uppercase}
+#visi-misi .pf-vm .pf-visi{padding-top:48px;font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:normal;font-weight:500;font-size:clamp(22px,2.3vw,30px);line-height:1.5;letter-spacing:-.005em}
+#visi-misi .pf-vm .pf-visi::before{top:-8px;left:-2px;font-size:96px;line-height:1;font-weight:500;color:#c9a24b;opacity:.35}
+#visi-misi .pf-vm .pf-ml{padding-top:0}
+#visi-misi .pf-vm .pf-ml li{padding-top:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.10);color:rgba(255,255,255,.88);transition:transform .35s cubic-bezier(.2,.7,.2,1),color .25s ease}
+#visi-misi .pf-vm .pf-ml li:last-child{border-bottom:0}
+#visi-misi .pf-vm .pf-ml li:hover{transform:translateX(6px);color:#fff}
+@keyframes vmNaik{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+#visi-misi .pf-vm>div:first-child{animation:vmNaik both linear;animation-timeline:view();animation-range:entry 0% entry 45%}
+#visi-misi .pf-vm .pf-ml li{animation:vmNaik both linear;animation-timeline:view();animation-range:entry 5% entry 55%}
+}
+@media (max-width:900px){
+#visi-misi .pf-vm{grid-template-columns:minmax(0,1fr);gap:28px}
+#visi-misi .pf-vm>div:first-child{padding:28px 24px}
+#visi-misi .pf-vm>div:first-child::after{left:24px}
+#visi-misi .pf-vm .pf-visi{padding-top:42px;font-size:clamp(20px,4.2vw,26px)}
+}
+@media (max-width:560px){
+#visi-misi .pf-vm .pf-visi::before{font-size:72px}
+#visi-misi .pf-vm .pf-ml li:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+#visi-misi .pf-vm>div:first-child,#visi-misi .pf-vm .pf-ml li{animation:none!important;transition:none!important}
+#visi-misi .pf-vm .pf-ml li:hover{transform:none}
+}
+
+/* VISI MISI: v4 dinamis */
+#visi-misi .pf-vm>div:first-child{border-radius:28px 28px 28px 6px;background:radial-gradient(circle at 100% 100%,rgba(201,162,75,.10) 0,transparent 46%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
+#visi-misi .pf-vm .pf-visi{color:rgba(255,255,255,.88)}
+#visi-misi .pf-vm .pf-visi::first-line{font-weight:600;color:#fff}
+#visi-misi .pf-vm .pf-ml li{position:relative;isolation:isolate}
+#visi-misi .pf-vm .pf-ml li::after{content:"";position:absolute;inset:4px -16px;z-index:-1;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(201,162,75,.28);opacity:0;transform:scale(.98);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+#visi-misi .pf-vm .pf-ml li:hover::after{opacity:1;transform:none}
+@keyframes vmKiri{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes vmKanan{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+#visi-misi .pf-vm>div:first-child{animation-name:vmKiri}
+#visi-misi .pf-vm .pf-ml li{animation-name:vmKanan}
+}
+@media (min-width:901px){
+#visi-misi .pf-vm{align-items:start}
+#visi-misi .pf-vm>div:first-child{position:sticky;top:96px}
+#visi-misi .pf-vm .pf-ml li:nth-child(even){margin-left:clamp(12px,2.4vw,36px)}
+}
+@media (max-width:900px){
+#visi-misi .pf-vm>div:first-child{border-radius:22px 22px 22px 6px}
+#visi-misi .pf-vm .pf-ml li::after{inset:4px -10px}
+}
+@media (prefers-reduced-motion:reduce){
+#visi-misi .pf-vm .pf-ml li::after{transition:none}
+}
+
+/* VISI MISI: v5 formal */
+#visi-misi .pf-vm{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
+#visi-misi .pf-vm>div:first-child,
+#visi-misi .pf-vm>div:last-child{position:relative;top:auto;padding:28px 0 0;border:0;border-top:1px solid rgba(255,255,255,.16);border-radius:0;box-shadow:none;background:linear-gradient(#c9a24b,#c9a24b) 0 0/56px 2px no-repeat;translate:none;overflow:visible}
+#visi-misi .pf-vm>div:first-child:hover{border-color:rgba(255,255,255,.16);box-shadow:none;translate:none}
+#visi-misi .pf-vm>div:first-child::after{display:none}
+#visi-misi .pf-vm .pf-visi{padding-top:0;font-weight:500;font-size:clamp(22px,2.2vw,30px);line-height:1.5;letter-spacing:-.015em;color:#fff}
+#visi-misi .pf-vm .pf-visi::first-line{font-weight:inherit;color:inherit}
+#visi-misi .pf-vm .pf-visi::before{display:none}
+#visi-misi .pf-vm .pf-ml{padding-top:0}
+#visi-misi .pf-vm .pf-ml li{margin-left:0;padding-top:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.10);color:rgba(255,255,255,.9);font-size:clamp(15px,1.2vw,17px);line-height:1.7;translate:none}
+#visi-misi .pf-vm .pf-ml li:first-child{padding-top:0}
+#visi-misi .pf-vm .pf-ml li:last-child{border-bottom:0}
+#visi-misi .pf-vm .pf-ml li:nth-child(even){margin-left:0}
+#visi-misi .pf-vm .pf-ml li::after{display:none}
+#visi-misi .pf-vm .pf-ml li:hover{translate:none;color:#fff}
+@supports (animation-timeline:view()){
+#visi-misi .pf-vm>div:first-child{animation-name:vmLembut}
+#visi-misi .pf-vm .pf-ml li{animation-name:vmLembut}
+}
+@media (min-width:761px) and (max-width:900px){
+#visi-misi .pf-vm{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px}
+#visi-misi .pf-vm .pf-visi{font-size:clamp(19px,2.6vw,23px)}
+#visi-misi .pf-vm .pf-ml li{font-size:15px}
+}
+@media (max-width:760px){
+#visi-misi .pf-vm{grid-template-columns:minmax(0,1fr);gap:40px}
+#visi-misi .pf-vm .pf-visi{font-size:20px;line-height:1.55}
+#visi-misi .pf-vm .pf-ml li{font-size:15px}
+}
 
 /* TUGAS FUNGSI */
 .pf-tp{position:relative;margin-top:clamp(32px,4vw,48px);padding:clamp(28px,4vw,46px);background:var(--iv);border:1px solid var(--ln);border-radius:22px}
@@ -91,6 +252,32 @@
 .pf-fc h3{margin:0 0 10px;font-size:19px;color:var(--nv)}
 .pf-fc p{margin:0;font-size:14.5px;line-height:1.75;color:var(--mt)}
 .pf-empty{color:var(--mt)}
+
+/* TUGAS FUNGSI: redesain */
+.pf-tp{padding:clamp(32px,5vw,64px);background:linear-gradient(150deg,var(--n2),var(--n1));border:1px solid rgba(200,169,106,.3);border-radius:24px;overflow:hidden}
+.pf-tp::before{left:clamp(32px,5vw,64px);right:auto;top:0;bottom:auto;width:72px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--gd),var(--gs))}
+.pf-tp .pf-lb{color:var(--gs);border-color:rgba(200,169,106,.4);margin-bottom:24px}
+.pf-tp p{max-width:58ch;font-size:clamp(19px,2vw,26px);line-height:1.6;font-weight:500;letter-spacing:-.005em;color:var(--iv,#f7f3ea)}
+.pf-fg{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,4vw,48px) clamp(24px,3vw,40px)}
+.pf-fg .pf-fc{padding:88px 4px 8px 0;background:none;border:0;border-top:1px solid var(--ln);border-radius:0;overflow:visible}
+.pf-fg .pf-fc::before{content:"";position:absolute;left:0;top:-1px;width:48px;height:2px;background:var(--gd);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.pf-fg .pf-fc:hover{transform:none;border-color:var(--ln);box-shadow:none}
+.pf-fg .pf-fc:hover::before{width:100%}
+.pf-fg .pf-fc .pf-no{left:0;right:auto;top:26px;font-size:42px;line-height:1;opacity:1;color:#a8883f}
+.pf-fg .pf-fc .pf-ic{position:absolute;right:0;top:24px;width:46px;height:46px;margin:0;border-radius:50%;background:transparent;border:1px solid var(--ln);color:var(--nv);transition:background .3s,color .3s,border-color .3s}
+.pf-fg .pf-fc:hover .pf-ic{transform:none;background:var(--nv);color:var(--gs);border-color:var(--nv)}
+.pf-fg .pf-fc h3{font-size:19px;line-height:1.35;margin:0 0 12px}
+.pf-fg .pf-fc p{font-size:15px}
+@media (max-width:1020px){
+.pf-fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+.pf-fg{grid-template-columns:minmax(0,1fr)}
+.pf-fg .pf-fc{padding-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){
+.pf-fg .pf-fc::before,.pf-fg .pf-fc .pf-ic{transition:none}
+}
 
 /* STRUKTUR */
 .pf-sh p{margin:14px 0 0;max-width:60ch;color:var(--mt);line-height:1.7}
@@ -227,7 +414,7 @@
         <div class="pf-vm">
             <div class="pf-r">
                 <span class="pf-lb">Visi</span>
-                <blockquote class="pf-visi">"{{ $p['visi'] ?? '' }}"</blockquote>
+                <blockquote class="pf-visi">{{ $p['visi'] ?? '' }}</blockquote>
             </div>
             <div>
                 <span class="pf-lb pf-r">Misi</span>
@@ -242,6 +429,20 @@
         </div>
     </div>
 </section>
+
+<script>
+(function () {
+    var list = document.querySelector('#visi-misi .pf-ml');
+    if (!list) return;
+    var items = list.querySelectorAll('li');
+    function showAll() { Array.prototype.forEach.call(items, function (li) { li.classList.add('in'); }); }
+    if (!('IntersectionObserver' in window)) { showAll(); return; }
+    var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { showAll(); io.disconnect(); }
+    }, { threshold: 0.05 });
+    io.observe(list);
+})();
+</script>
 
 {{-- ============ C. TUGAS & FUNGSI ============ --}}
 <section class="pf-sec" id="tugas-fungsi">
